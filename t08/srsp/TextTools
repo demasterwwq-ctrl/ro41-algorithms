@@ -1,0 +1,168 @@
+
+using System;
+using System.Text;
+
+static class TextTools
+{
+    // 1. Подсчет количества слов
+    public static int CountWords(string s)
+    {
+        if (string.IsNullOrWhiteSpace(s))
+            return 0;
+
+        string[] words = s.Split(
+            new char[] { ' ', '\t', '\n', '\r' },
+            StringSplitOptions.RemoveEmptyEntries
+        );
+
+        return words.Length;
+    }
+
+    // 2. Проверка палиндрома
+    // Не учитываем регистр и пробелы
+    public static bool IsPalindrome(string s)
+    {
+        if (s == null)
+            return false;
+
+        int left = 0;
+        int right = s.Length - 1;
+
+        while (left < right)
+        {
+            while (left < right && char.IsWhiteSpace(s[left]))
+                left++;
+
+            while (left < right && char.IsWhiteSpace(s[right]))
+                right--;
+
+            if (char.ToLowerInvariant(s[left]) !=
+                char.ToLowerInvariant(s[right]))
+                return false;
+
+            left++;
+            right--;
+        }
+
+        return true;
+    }
+
+    // 3. Получение инициалов
+    public static string Initials(string fullName)
+    {
+        if (string.IsNullOrWhiteSpace(fullName))
+            return "";
+
+        string[] parts = fullName.Split(
+            new char[] { ' ', '\t', '\n', '\r' },
+            StringSplitOptions.RemoveEmptyEntries
+        );
+
+        StringBuilder result = new StringBuilder();
+
+        foreach (string part in parts)
+        {
+            result.Append(char.ToUpperInvariant(part[0]));
+            result.Append(". ");
+        }
+
+        return result.ToString().TrimEnd();
+    }
+
+    // 4. Повторение строки через StringBuilder
+    public static string Repeat(string s, int n)
+    {
+        if (s == null || n <= 0)
+            return "";
+
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < n; i++)
+        {
+            result.Append(s);
+        }
+
+        return result.ToString();
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        string[] testStrings =
+        {
+            "",
+            "   ",
+            " a  b ",
+            "А роза упала на лапу Азора",
+            "Ахметов Ерлан"
+        };
+
+        int[] expectedWords = { 0, 0, 2, 6, 2 };
+
+        bool[] expectedPalindrome =
+        {
+            true,
+            true,
+            false,
+            true,
+            false
+        };
+
+        Console.WriteLine("=== ПРОВЕРКА TEXTTOOLS ===");
+        Console.WriteLine();
+
+        for (int i = 0; i < testStrings.Length; i++)
+        {
+            string input = testStrings[i];
+
+            int actualWords = TextTools.CountWords(input);
+            bool actualPalindrome = TextTools.IsPalindrome(input);
+
+            Console.WriteLine("Вход: [" + input + "]");
+
+            Console.WriteLine(
+                "CountWords | Ожидалось: " + expectedWords[i] +
+                " | Получено: " + actualWords +
+                " | " + (actualWords == expectedWords[i] ? "OK" : "FAIL")
+            );
+
+            Console.WriteLine(
+                "IsPalindrome | Ожидалось: " + expectedPalindrome[i] +
+                " | Получено: " + actualPalindrome +
+                " | " + (actualPalindrome == expectedPalindrome[i] ? "OK" : "FAIL")
+            );
+
+            Console.WriteLine();
+        }
+
+        // Проверка инициалов
+        Console.WriteLine("=== INITIALS ===");
+
+        string name = "Ахметов Ерлан Серикұлы";
+        string expectedInitials = "А. Е. С.";
+        string actualInitials = TextTools.Initials(name);
+
+        Console.WriteLine("Вход: " + name);
+        Console.WriteLine("Ожидалось: " + expectedInitials);
+        Console.WriteLine("Получено: " + actualInitials);
+        Console.WriteLine(
+            actualInitials == expectedInitials ? "OK" : "FAIL"
+        );
+
+        // Проверка Repeat
+        Console.WriteLine();
+        Console.WriteLine("=== REPEAT ===");
+
+        string expectedRepeat = "ПриветПриветПривет";
+        string actualRepeat = TextTools.Repeat("Привет", 3);
+
+        Console.WriteLine("Вход: Привет, n = 3");
+        Console.WriteLine("Ожидалось: " + expectedRepeat);
+        Console.WriteLine("Получено: " + actualRepeat);
+        Console.WriteLine(
+            actualRepeat == expectedRepeat ? "OK" : "FAIL"
+        );
+    }
+}
