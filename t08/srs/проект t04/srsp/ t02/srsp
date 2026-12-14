@@ -1,0 +1,33 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Введите целое число n (n >= 0): ");
+        string input = Console.ReadLine();
+
+        // Проверка, что введено корректное целое число и оно не меньше 0
+        if (!long.TryParse(input, out long n) || n < 0)
+        {
+            Console.WriteLine("Ошибка: введите корректное целое неотрицательное число.");
+            return;
+        }
+
+        long sum = 0;
+        int count = 0;
+
+        // Цикл с постусловием гарантирует минимум 1 проход (важно для n = 0)
+        do
+        {
+            sum += n % 10;
+            count++;
+            n /= 10;
+        }
+        while (n > 0);
+
+        Console.WriteLine($"Количество цифр: {count}");
+        Console.WriteLine($"Сумма цифр: {sum}");
+    }
+}
+
