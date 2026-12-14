@@ -1,0 +1,127 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        while (true)
+        {
+            Console.Clear();
+            Console.WriteLine("=== ВЫБЕРИТЕ ЗАДАНИЕ ===");
+            Console.WriteLine("1. Алгоритм А: Факториал числа (n = 5)");
+            Console.WriteLine("2. Алгоритм Б: Удвоение числа до 100");
+            Console.WriteLine("3. Количество цифр и их сумма (для n >= 0)");
+            Console.WriteLine("4. Перевод секунд в часы, минуты и секунды");
+            Console.WriteLine("0. Выход");
+            Console.Write("\nВаш выбор: ");
+
+            string choice = Console.ReadLine();
+            Console.WriteLine();
+
+            switch (choice)
+            {
+                case "1":
+                    Task1_Factorial();
+                    break;
+                case "2":
+                    Task2_DoubleUntil100();
+                    break;
+                case "3":
+                    Task3_DigitsCountAndSum();
+                    break;
+                case "4":
+                    Task4_SecondsToTime();
+                    break;
+                case "0":
+                    return;
+                default:
+                    Console.WriteLine("Ошибка: выберите пункт от 0 до 4.");
+                    break;
+            }
+
+            Console.WriteLine("\nНажмите любую клавишу, чтобы вернуться в меню...");
+            Console.ReadKey();
+        }
+    }
+
+    // Задание 1 (Алгоритм А)
+    static void Task1_Factorial()
+    {
+        Console.Write("Введите целое число n (например, 5): ");
+        if (!int.TryParse(Console.ReadLine(), out int n) || n < 0)
+        {
+            Console.WriteLine("Ошибка: введите неотрицательное целое число.");
+            return;
+        }
+
+        long f = 1;
+        for (int i = 1; i <= n; i++)
+        {
+            f = f * i;
+            Console.WriteLine($"Итерация {i}: i = {i}, f = {f}");
+        }
+
+        Console.WriteLine($"Результат: {f}");
+    }
+
+    // Задание 1 (Алгоритм Б)
+    static void Task2_DoubleUntil100()
+    {
+        int x = 3;
+        int k = 0;
+
+        Console.WriteLine($"Начальные значения: x = {x}, k = {k}");
+
+        while (x < 100)
+        {
+            x = x * 2;
+            k = k + 1;
+            Console.WriteLine($"Итерация {k}: x = {x}, k = {k}");
+        }
+
+        Console.WriteLine($"Результат: x = {x}, k = {k}");
+    }
+
+    // Задание 2 (Количество цифр и сумма)
+    static void Task3_DigitsCountAndSum()
+    {
+        Console.Write("Введите целое число n (n >= 0): ");
+        if (!long.TryParse(Console.ReadLine(), out long n) || n < 0)
+        {
+            Console.WriteLine("Ошибка: введите корректное целое неотрицательное число.");
+            return;
+        }
+
+        long sum = 0;
+        int count = 0;
+
+        do
+        {
+            sum += n % 10;
+            count++;
+            n /= 10;
+        }
+        while (n > 0);
+
+        Console.WriteLine($"Количество цифр: {count}");
+        Console.WriteLine($"Сумма цифр: {sum}");
+    }
+
+    // Задание 4 (Перевод секунд в ЧЧ:ММ:СС)
+    static void Task4_SecondsToTime()
+    {
+        Console.Write("Введите целое число секунд (N >= 0): ");
+        if (!long.TryParse(Console.ReadLine(), out long n) || n < 0)
+        {
+            Console.WriteLine("Ошибка: введите корректное целое неотрицательное число.");
+            return;
+        }
+
+        long h = n / 3600;
+        long r = n % 3600;
+        long m = r / 60;
+        long s = r % 60;
+
+        Console.WriteLine($"Результат: {h} ч. {m} мин. {s} сек.");
+    }
+}
