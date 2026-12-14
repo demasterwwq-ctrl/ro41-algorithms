@@ -1,0 +1,119 @@
+
+using System;
+
+static class Grades
+{
+    const int Min = 2;
+    const int Max = 5;
+    const int Stop = 0;
+
+    // Чтение оценки
+    public static int Read()
+    {
+        string input = Console.ReadLine();
+
+        if (int.TryParse(input, out int grade))
+            return grade;
+
+        return -1;
+    }
+
+    // Проверка правильности оценки
+    public static bool IsValid(int g)
+    {
+        return g >= Min && g <= Max;
+    }
+
+    // Вывод итоговой статистики
+    public static void PrintStats(int count, int sum, int fives)
+    {
+        Console.WriteLine();
+
+        if (count == 0)
+        {
+            Console.WriteLine("Оценок нет");
+        }
+        else
+        {
+            Console.WriteLine("Количество оценок: " + count);
+            Console.WriteLine("Сумма оценок: " + sum);
+            Console.WriteLine("Средний балл: " + (double)sum / count);
+            Console.WriteLine("Количество пятёрок: " + fives);
+        }
+    }
+}
+
+// Основная программа
+int count = 0;
+int sum = 0;
+int fives = 0;
+
+Console.WriteLine("Введите оценки (0 для завершения):");
+
+while (true)
+{
+    int grade = Grades.Read();
+
+    if (grade == Grades.Stop)
+        break;
+
+    if (!Grades.IsValid(grade))
+    {
+        Console.WriteLine("Некорректная оценка!");
+        continue;
+    }
+
+    count++;
+    sum += grade;
+
+    if (grade == 5)
+        fives++;
+}
+
+Grades.PrintStats(count, sum, fives);
+
+
+
+Тест №1
+Ввод:
+5
+4
+5
+0
+
+
+Результат:
+Количество оценок: 3
+Сумма оценок: 14
+Средний балл: 4.666666666666667
+Количество пятёрок: 2
+
+
+
+
+Тест №2
+Ввод:
+0
+
+
+Результат:
+Оценок нет
+
+
+Тест №3
+Ввод:
+3
+7
+abc
+2
+0
+
+
+Результат:
+Некорректная оценка!
+Некорректная оценка!
+
+Количество оценок: 2
+Сумма оценок: 5
+Средний балл: 2.5
+Количество пятёрок: 0
